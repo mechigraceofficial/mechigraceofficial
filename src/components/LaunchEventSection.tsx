@@ -206,10 +206,10 @@ export function LaunchEventSection({
                 : 'Sign in or create a MECHI GRACE account to reserve your invitation.'}{' '}
               Inquiries:{' '}
               <a
-                href="mailto:onyxglowofficial@gmail.com"
+                href="mailto:mechigraceofficial@gmail.com"
                 className="text-[#D8C9A5] hover:text-[#B69A5A] underline underline-offset-4"
               >
-                onyxglowofficial@gmail.com
+                mechigraceofficial@gmail.com
               </a>
             </p>
           </div>
