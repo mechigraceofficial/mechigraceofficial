@@ -374,13 +374,13 @@ export function ContactSection({ siteContent }: BrandStoryProps) {
           </div>
 
           <a
-            href="mailto:onyxglowofficial@gmail.com"
+            href="mailto:mechigraceofficial@gmail.com"
             className="border border-[#080808]/15 bg-[#FFFFFF] hover:border-[#B69A5A] p-7 space-y-3 transition-colors block"
           >
             <Mail className="w-5 h-5 text-[#B69A5A]" strokeWidth={1.5} />
             <p className="text-[11px] tracking-[0.24em] uppercase text-[#77736D]">Email</p>
             <p className="font-serif-editorial text-2xl text-[#080808] break-all">
-              onyxglowofficial@gmail.com
+              mechigraceofficial@gmail.com
             </p>
           </a>
 

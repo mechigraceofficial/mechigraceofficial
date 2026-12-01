@@ -26,7 +26,7 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
         },
         {
           heading: '4. Contact for Privacy Requests',
-          body: 'To request access, correction, or deletion of your personal data, contact MECHI GRACE at onyxglowofficial@gmail.com or +977-9742930399 (Kakarbhitta, Jhapa, Nepal).',
+          body: 'To request access, correction, or deletion of your personal data, contact MECHI GRACE at mechigraceofficial@gmail.com or +977-9742930399 (Kakarbhitta, Jhapa, Nepal).',
         },
       ],
     },
@@ -66,7 +66,7 @@ export function LegalPage({ page, onBack }: LegalPageProps) {
         },
         {
           heading: '3. Cancellations & Amendments',
-          body: 'If you need to amend guest numbers or cancel your attendance, please contact MECHI GRACE directly at onyxglowofficial@gmail.com or +977-9742930399 with your booking reference number.',
+          body: 'If you need to amend guest numbers or cancel your attendance, please contact MECHI GRACE directly at mechigraceofficial@gmail.com or +977-9742930399 with your booking reference number.',
         },
       ],
     },

@@ -124,7 +124,7 @@ export function buildBookingConfirmationHtml(booking: StoredBooking, eventTitle:
           <p style="margin:4px 0;font-size:13px;">Guests: <strong>${booking.guests}</strong></p>
           <p style="margin:4px 0;font-size:13px;">Status: <strong>${escapeHtml(booking.status)}</strong></p>
         </div>
-        <p style="font-size:12px;color:#77736D;">MECHI GRACE · Kakarbhitta, Jhapa, Nepal · onyxglowofficial@gmail.com</p>
+        <p style="font-size:12px;color:#77736D;">MECHI GRACE · Kakarbhitta, Jhapa, Nepal · mechigraceofficial@gmail.com</p>
       </div>
     </div>
   `;

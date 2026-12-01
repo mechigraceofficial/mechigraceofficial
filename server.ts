@@ -619,7 +619,7 @@ async function startServer() {
       html: buildBookingConfirmationHtml(booking, db.eventConfig.title),
     });
 
-    const adminNotifyEmail = process.env.ADMIN_NOTIFICATION_EMAIL?.trim() || 'onyxglowofficial@gmail.com';
+    const adminNotifyEmail = process.env.ADMIN_NOTIFICATION_EMAIL?.trim() || 'mechigraceofficial@gmail.com';
     const adminEmail = await dispatchEmail({
       to: adminNotifyEmail,
       subject: `New Launch Event Booking: ${referenceNumber} (${fullName})`,
@@ -747,7 +747,7 @@ async function startServer() {
       updatedAt: now,
     };
 
-    const adminNotifyEmail = process.env.ADMIN_NOTIFICATION_EMAIL?.trim() || 'onyxglowofficial@gmail.com';
+    const adminNotifyEmail = process.env.ADMIN_NOTIFICATION_EMAIL?.trim() || 'mechigraceofficial@gmail.com';
     const itemLines = items
       .map((i) => `<li>${i.productName} (${i.size}, ${i.color}) x${i.quantity}</li>`)
       .join('');
