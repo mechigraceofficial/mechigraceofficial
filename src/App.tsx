@@ -266,7 +266,6 @@ export default function App() {
   const [siteContent, setSiteContent] = useState<SiteContent>(FALLBACK_CONTENT);
   const [eventConfig, setEventConfig] = useState<EventConfig>(FALLBACK_EVENT);
   const [products, setProducts] = useState<ProductItem[]>(FALLBACK_PRODUCTS);
-  const [loadingStore, setLoadingStore] = useState(true);
 
   const [currentUser, setCurrentUser] = useState<CustomerProfile | null>(null);
   const [userBookings, setUserBookings] = useState<LaunchBooking[]>([]);
@@ -322,14 +321,14 @@ export default function App() {
           imageUrl: resolveAssetUrl(item.imageUrl),
         })),
       );
-    } finally {
-      setLoadingStore(false);
+    } catch {
+      // Retain built-in storefront defaults if remote endpoints are unreachable
     }
   }, []);
 
   useEffect(() => {
-    testFirestoreConnection();
-    loadStorefront();
+    void testFirestoreConnection().catch(() => false);
+    void loadStorefront();
   }, [loadStorefront]);
 
   useEffect(() => {
@@ -536,14 +535,12 @@ export default function App() {
             <DhakaTextileSection siteContent={siteContent} />
             <BrandPhilosophySection />
 
-            {!loadingStore && (
-              <WomenCollectionSection
-                products={products}
-                onViewAllWomen={() => navigate('/women')}
-                onAddToBag={handleAddToBag}
-                onBuyNow={handleBuyNow}
-              />
-            )}
+            <WomenCollectionSection
+              products={products}
+              onViewAllWomen={() => navigate('/women')}
+              onAddToBag={handleAddToBag}
+              onBuyNow={handleBuyNow}
+            />
 
             <PartnershipSection />
 

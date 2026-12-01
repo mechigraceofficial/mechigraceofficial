@@ -44,6 +44,10 @@ interface EditorialImageProps {
 export function EditorialImage({ src, alt, fallbackTitle, className = '' }: EditorialImageProps) {
   const [failed, setFailed] = useState(false);
 
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
   if (!src || failed) {
     return (
       <div

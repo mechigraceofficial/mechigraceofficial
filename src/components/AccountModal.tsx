@@ -42,7 +42,11 @@ export function AccountModal({
   // Login state
   const [loginEmail, setLoginEmail] = useState(() => {
     try {
-      return localStorage.getItem('onyx_remembered_email') || '';
+      return (
+        localStorage.getItem('mechi_grace_remembered_email') ||
+        localStorage.getItem('onyx_remembered_email') ||
+        ''
+      );
     } catch {
       return '';
     }
@@ -50,7 +54,10 @@ export function AccountModal({
   const [loginPassword, setLoginPassword] = useState('');
   const [rememberEmail, setRememberEmail] = useState(() => {
     try {
-      return Boolean(localStorage.getItem('onyx_remembered_email'));
+      return Boolean(
+        localStorage.getItem('mechi_grace_remembered_email') ||
+          localStorage.getItem('onyx_remembered_email'),
+      );
     } catch {
       return false;
     }
@@ -101,10 +108,11 @@ export function AccountModal({
       });
       try {
         if (rememberEmail) {
-          localStorage.setItem('onyx_remembered_email', loginEmail.trim());
+          localStorage.setItem('mechi_grace_remembered_email', loginEmail.trim());
         } else {
-          localStorage.removeItem('onyx_remembered_email');
+          localStorage.removeItem('mechi_grace_remembered_email');
         }
+        localStorage.removeItem('onyx_remembered_email');
       } catch {
         // Ignore storage restrictions
       }

@@ -9,12 +9,32 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({command}) => {
   return {
-    base: command === 'build' ? process.env.VITE_BASE_PATH || './' : '/',
+    base: command === 'build' ? process.env.VITE_BASE_PATH || '/' : '/',
+    build: {
+      chunkSizeWarningLimit: 1000,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/firebase')) {
+              return 'firebase';
+            }
+            if (
+              id.includes('node_modules/react/') ||
+              id.includes('node_modules/react-dom/') ||
+              id.includes('node_modules/lucide-react/')
+            ) {
+              return 'vendor';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ and creates 404.html fallback for static hosts
-      // like GitHub Pages so root-relative URLs and client routes resolve cleanly.
+      // like GitHub Pages so static routes and client navigation resolve cleanly.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',

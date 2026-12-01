@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -13,7 +14,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -22,11 +23,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ensure GitHub Pages uses GitHub Actions workflow
+      - name: Configure GitHub Pages source
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh api --method PUT "/repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow >/dev/null 2>&1 || true
+          if ! gh api "/repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
+            gh api --method POST "/repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow || true
+          else
+            gh api --method PUT "/repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow || true
+          fi
 
       - name: Setup Pages
         id: pages
@@ -37,10 +42,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '24'
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund --legacy-peer-deps
+
+      - name: Typecheck application
+        run: npm run lint
 
       - name: Build production bundle for GitHub Pages
         run: |

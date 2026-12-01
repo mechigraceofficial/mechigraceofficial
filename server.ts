@@ -1254,7 +1254,7 @@ async function startServer() {
     if (!fs.existsSync(UPLOAD_DIR)) {
       fs.mkdirSync(UPLOAD_DIR, { recursive: true });
     }
-    const filename = `onyx_${Date.now()}_${crypto.randomBytes(4).toString('hex')}.${ext}`;
+    const filename = `mechi_grace_${Date.now()}_${crypto.randomBytes(4).toString('hex')}.${ext}`;
     const targetPath = path.resolve(UPLOAD_DIR, filename);
     if (!targetPath.startsWith(UPLOAD_DIR + path.sep)) {
       res.status(400).json({ error: 'Invalid upload destination.' });

@@ -25,7 +25,7 @@ export function HeroSection({
             src={coverUrl}
             alt="MECHI GRACE Campaign — Contemporary Nepali Luxury Women's Fashion"
             fallbackTitle="MECHI GRACE CAMPAIGN"
-            className="w-full h-auto max-h-[82vh] object-contain md:object-cover object-center mx-auto block"
+            className="w-full h-auto max-h-[84vh] object-contain object-center mx-auto block"
           />
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080808] to-transparent"

@@ -1806,7 +1806,7 @@ export function AdminDashboard({ onBackToSite, onStorefrontUpdated }: AdminDashb
 
                 <div className="pt-4 border-t border-[#F5F0E8]/10 space-y-3">
                   <p className="text-[11px] tracking-[0.2em] uppercase text-[#B69A5A]">
-                    Upload Original Brand Logo &amp; Photography
+                    Brand Logo &amp; Photography
                   </p>
                   {(
                     [
@@ -1821,26 +1821,37 @@ export function AdminDashboard({ onBackToSite, onStorefrontUpdated }: AdminDashb
                   ).map(([key, label]) => (
                     <div
                       key={key}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-[#F5F0E8]/10 p-3 bg-[#080808]"
+                      className="space-y-2 border border-[#F5F0E8]/10 p-3 bg-[#080808]"
                     >
-                      <div className="min-w-0">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <p className="text-xs text-[#FFFFFF]">{label}</p>
-                        <p className="text-[10px] text-[#77736D] truncate">
-                          {contentForm.assets[key] || 'Not set'}
-                        </p>
+                        {!staticFirebaseMode && (
+                          <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            onChange={(e) =>
+                              handleFileUpload(e, (url) =>
+                                setContentForm({
+                                  ...contentForm,
+                                  assets: { ...contentForm.assets, [key]: url },
+                                }),
+                              )
+                            }
+                            className="text-[11px] text-[#D8C9A5] file:mr-3 file:border file:border-[#B69A5A]/40 file:bg-transparent file:px-3 file:py-1 file:text-[10px] file:uppercase file:text-[#B69A5A]"
+                          />
+                        )}
                       </div>
                       <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp"
+                        type="text"
+                        value={contentForm.assets[key] || ''}
                         onChange={(e) =>
-                          handleFileUpload(e, (url) =>
-                            setContentForm({
-                              ...contentForm,
-                              assets: { ...contentForm.assets, [key]: url },
-                            }),
-                          )
+                          setContentForm({
+                            ...contentForm,
+                            assets: { ...contentForm.assets, [key]: e.target.value },
+                          })
                         }
-                        className="text-[11px] text-[#D8C9A5] file:mr-3 file:border file:border-[#B69A5A]/40 file:bg-transparent file:px-3 file:py-1 file:text-[10px] file:uppercase file:text-[#B69A5A]"
+                        placeholder="https://... or /assets/..."
+                        className="w-full bg-[#101010] border border-[#F5F0E8]/15 px-3 py-1.5 text-[11px] text-[#D8C9A5] focus:border-[#B69A5A] outline-none"
                       />
                     </div>
                   ))}

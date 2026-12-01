@@ -22,7 +22,7 @@ export function Footer({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#F5F0E8]/10">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-5">
-            <BrandMark logoUrl={logoUrl} />
+            <BrandMark logoUrl={logoUrl} className="h-16 md:h-20" />
             <p className="text-xs tracking-[0.24em] uppercase text-[#B69A5A]">
               OUTFIT FOR WOMEN&apos;S WITH NEPALI TEXTURE
             </p>
